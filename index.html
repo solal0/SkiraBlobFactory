@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>File Previewer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage">
+    <input id="file-input" type="file" aria-hidden="true" />
+    <div class="controls">
+      <button id="upload-btn" class="btn" aria-label="Upload file">Upload a file</button>
+      <button id="gen-btn" class="btn btn-muted" aria-label="Generate link" disabled>Generate Link</button>
+      <button id="download-btn" class="btn btn-muted" aria-label="Download Blob Compiler">Blob Compiler Options</button>
+      <button id="settings-btn" class="btn square-btn" aria-haspopup="dialog" aria-label="Settings">⚙️</button>
+      <button id="info-btn" class="btn square-btn" aria-haspopup="dialog" aria-label="Info">ℹ️</button>
+    </div>
+
+    <section id="preview" class="preview" aria-live="polite" hidden>
+      <!-- dynamic preview content inserted here -->
+    </section>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

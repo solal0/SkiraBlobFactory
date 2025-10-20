@@ -1,0 +1,361 @@
+:root{
+  --bg:#000;
+  --fg:#fff;
+  --muted:rgba(255,255,255,0.6);
+  --max-w:min(1100px,92vw);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:"Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.stage{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  gap:20px;
+  flex-direction:column;
+}
+
+/* Button */
+.btn{
+  background:#fff;
+  color:#000;
+  border:0;
+  padding:14px 22px;
+  font-weight:700;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:16px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.5);
+  transition:transform .12s ease, box-shadow .12s ease, opacity .12s;
+}
+.btn:active{transform:translateY(1px)}
+#file-input{display:none}
+
+/* Preview area */
+.preview{
+  width:100%;
+  max-width:var(--max-w);
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  border-radius:12px;
+  background:transparent;
+  min-height:220px;
+  max-height:70vh;
+  overflow:hidden;
+  position:relative;
+  box-shadow: 0 6px 30px rgba(255,255,255,0.03) inset;
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+/* Ensure the preview container is fully removed from layout when hidden */
+.preview[hidden] {
+  display: none;
+}
+
+/* Generic wrapper for media/content */
+.preview-inner{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding-top:18px;
+}
+
+/* Image */
+.preview img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  border-radius:8px;
+}
+
+/* Video */
+.preview video{
+  width:100%;
+  height:auto;
+  max-height:100%;
+  border-radius:6px;
+  background:#111;
+  display:block;
+}
+
+/* Iframe (pdf/other embed) */
+.preview iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  border-radius:8px;
+}
+
+/* Text content box */
+.text-box{
+  width:100%;
+  height:100%;
+  max-height:68vh;
+  background:rgba(255,255,255,0.02);
+  border-radius:8px;
+  padding:14px;
+  color:var(--fg);
+  overflow:auto;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Noto Sans", monospace;
+  font-size:14px;
+  line-height:1.5;
+  white-space:pre-wrap;
+}
+
+/* Fallback: name + extension */
+.file-meta{
+  color:var(--muted);
+  text-align:center;
+  font-size:14px;
+  word-break:break-all;
+}
+
+/* small helper */
+.small{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:8px;
+  text-align:center;
+}
+
+.controls{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+/* new square settings button (match height of btn but square) */
+.square-btn{
+  width:48px;
+  height:48px;
+  padding:0;
+  display:inline-grid;
+  place-items:center;
+  border-radius:8px;
+  font-size:18px;
+}
+
+/* settings popup */
+.settings-popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#0b0b0b;
+  border:1px solid rgba(255,255,255,0.06);
+  padding:18px;
+  border-radius:8px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.7);
+  z-index:9999;
+  color:var(--fg);
+  min-width:420px;
+  min-height:260px;
+}
+
+/* row inside settings */
+.settings-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* muted/disabled button */
+.btn-muted{
+  background:#ddd;
+  color:#222;
+  opacity:0.7;
+  cursor:not-allowed;
+  box-shadow:none;
+}
+.btn:not([disabled]).btn-muted{
+  /* when enabled make it look actionable */
+  background:#fff;
+  cursor:pointer;
+  opacity:1;
+  box-shadow:0 6px 18px rgba(0,0,0,0.5);
+}
+
+/* file size label shown above preview, positioned top-left */
+.preview .file-size {
+  position:absolute;
+  top:10px;
+  left:12px;
+  font-size:12px;
+  color:var(--muted);
+  background:transparent;
+  pointer-events:none;
+  z-index:2;
+}
+
+/* generated link area placed under preview */
+.generated-link {
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  max-width:var(--max-w);
+  width:100%;
+}
+/* parts list for chunk uploads */
+.parts-list{
+  margin-top:12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  max-width:var(--max-w);
+  width:100%;
+}
+.part-row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(255,255,255,0.02);
+  padding:8px;
+  border-radius:6px;
+  font-size:13px;
+}
+.copy-all-btn{
+  margin-left:auto;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.06);
+  color:var(--fg);
+  padding:6px 10px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* copy button */
+.copy-btn{
+  background:transparent;
+  border:0;
+  padding:6px;
+  border-radius:6px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--fg);
+}
+.copy-btn:active{transform:translateY(1px)}
+.copy-btn svg{width:16px;height:16px;opacity:0.95}
+
+/* download popup uses same visual language as settings */
+.download-popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#0b0b0b;
+  border:1px solid rgba(255,255,255,0.06);
+  padding:18px;
+  border-radius:8px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.7);
+  z-index:10000;
+  color:var(--fg);
+  min-width:400px;
+  min-height:200px;
+  display:flex;
+  gap:12px;
+}
+
+/* Info popup (shares visual style with other popups) */
+.info-popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#0b0b0b;
+  border:1px solid rgba(255,255,255,0.06);
+  padding:12px;
+  border-radius:10px;
+  box-shadow:0 10px 60px rgba(0,0,0,0.8);
+  z-index:10001;
+  color:var(--fg);
+  width:min(1100px,96vw);
+  max-width:1100px;
+  height:min(86vh,960px);
+  max-height:86vh;
+  padding:8px;
+}
+.info-option{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:8px;
+  border-radius:6px;
+  margin-bottom:6px;
+  cursor:pointer;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.02);
+}
+.info-option:hover{ background:rgba(255,255,255,0.02); }
+.info-text{
+  font-size:13px;
+  color:var(--fg);
+  margin:8px 4px 12px 4px;
+  white-space:pre-wrap;
+}
+
+/* dark overlay when popups are open */
+.popup-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.66);
+  z-index:9995;
+}
+
+.terms-popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  z-index:10002;
+  background:#0b0b0b;
+  color:var(--fg);
+  border:1px solid rgba(255,255,255,0.06);
+  width:min(920px,94vw);
+  max-width:920px;
+  max-height:80vh;
+  border-radius:10px;
+  box-shadow:0 10px 60px rgba(0,0,0,0.8);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:18px;
+}
+.terms-title{ font-size:20px; font-weight:700; color:#fff; }
+.terms-body{
+  background:rgba(255,255,255,0.02);
+  padding:12px;
+  border-radius:8px;
+  overflow:auto;
+  font-size:14px;
+  line-height:1.5;
+  max-height:60vh;
+  color:var(--fg);
+  white-space:pre-wrap;
+}
+/* footer row */
+.terms-footer{ display:flex; align-items:center; gap:12px; justify-content:space-between; margin-top:4px; }
+.terms-actions{ display:flex; align-items:center; gap:10px; margin-left:auto; }
+.terms-continue{ padding:10px 16px; border-radius:8px; border:0; font-weight:700; cursor:pointer; background:#fff; color:#000; }
+.terms-continue[disabled]{ opacity:0.5; cursor:not-allowed; }
+.terms-checkbox{ display:flex; gap:8px; align-items:center; color:var(--muted); font-size:13px; }
